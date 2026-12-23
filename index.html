@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meir Dental — сайт, ИИ и кабинет клиники</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Демо для Meir Dental: сайт, ИИ-администратор, заявки, кабинеты врачей и главного врача, журнал, зарплата и маркетинг. Работает вместе с MacDent.">
+<meta property="og:title" content="Meir Dental — сайт, ИИ и кабинет клиники">
+<meta property="og:description" content="Сайт, ИИ-администратор, заявки и кабинет главного врача вместе с MacDent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--c:#2F4FA3;--c2:#233C80;--ink:#161C2E;--dark:#1B2340;--bg:#F6F8F7;--line:#E2E8E6;--mut:#55656A;--soft:#EEF2FB}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;overflow-x:hidden}
+a{color:var(--c)}
+button,input,select,textarea{font:inherit}
+h1,h2,h3{margin:0;line-height:1.2}
+#nav{position:sticky;top:0;z-index:20;background:var(--dark);color:#CFE0EA}
+#nav .in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#nav b{color:#fff;font-size:15px;white-space:nowrap}
+#nav .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+#nav button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #3A4569;background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+#nav button[aria-current=page]{background:#fff;color:var(--dark);border-color:#fff}
+#nav button:focus-visible{outline:3px solid #B4C6F5;outline-offset:2px}
+#nav .s{display:none}
+.view{display:none}
+.view.on{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 20px 64px}
+.lead{font-size:17px;color:#44545A;max-width:760px;margin:10px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--c);background:#fff;color:var(--c);font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center}
+.btn:hover{background:var(--soft)}
+.btn.p{background:var(--c);color:#fff}
+.btn.p:hover{background:var(--c2)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.g{border-color:var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:default}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.mut{color:var(--mut);font-size:14px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+label.f input,label.f select,label.f textarea{padding:11px 12px;border:1px solid #C9D3D0;border-radius:10px;background:#fff;font-size:16px;font-weight:500;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E6ECEA;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+/* ---------- система ---------- */
+.login{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+.users{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:18px}
+.ucard{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:72px}
+.ucard:hover,.ucard[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px}
+.ucard b{display:block;font-size:15px}
+.ucard span{font-size:13px;color:var(--mut)}
+.app{display:flex;min-height:calc(100vh - 60px)}
+.side{width:240px;flex:none;background:#fff;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.side .who{padding:6px 10px 14px;border-bottom:1px solid var(--line);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.side .who b{display:block;font-size:15px;line-height:1.25}
+.side .who span{font-size:13px;color:var(--mut)}
+.side button.m{all:unset;box-sizing:border-box;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.side button.m:hover{background:var(--soft)}
+.side button.m[aria-current=page]{background:var(--c);color:#fff}
+.side button.m:focus-visible{outline:3px solid #B4C6F5}
+.side .bot{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.cnt{flex:1;min-width:0;padding:24px 24px 64px}
+.cnt h1{font-size:28px;margin-bottom:4px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{font-size:13px;color:var(--mut);font-weight:600}
+.kpi b{display:block;font-size:26px;font-weight:800;margin-top:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.days button{flex:none;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.sch{border-collapse:separate;border-spacing:0;min-width:100%}
+.sch th,.sch td{border-bottom:1px solid #E6ECEA;border-right:1px solid #EEF2F1;padding:6px;min-width:150px}
+.sch th:first-child,.sch td:first-child{min-width:62px;width:62px;font-weight:700;color:var(--mut);font-size:14px;position:sticky;left:0;background:#fff;z-index:1}
+.sch thead th{position:sticky;top:0;background:#fff;z-index:2;font-size:14px;color:var(--ink)}
+.slot{all:unset;box-sizing:border-box;display:block;width:100%;min-height:52px;border-radius:9px;padding:6px 8px;font-size:13px;line-height:1.3;cursor:pointer}
+.slot.empty{border:1px dashed #D3DBD8;color:#9AA7A3;text-align:center;line-height:38px;font-size:18px}
+.slot.empty:hover{border-color:var(--c);color:var(--c)}
+.slot.none{cursor:default;border:none}
+.slot b{display:block;font-size:14px}
+.slot:focus-visible{outline:3px solid #B4C6F5}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row .grow{flex:1 1 200px;min-width:0}
+.row b{font-size:16px}
+.chat{display:flex;flex-direction:column;gap:8px}
+.bub{max-width:85%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4}
+.bub.p{align-self:flex-end;background:#DCF3E4}
+.bub.ai{align-self:flex-start;background:var(--soft)}
+.bub b{display:block;font-size:12px;color:var(--c);margin-bottom:2px}
+.split{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.split ul{margin:8px 0 0;padding-left:20px}
+.split li{margin:6px 0}
+.bar{height:10px;border-radius:5px;background:var(--c);min-width:2px}
+.log{font-size:14px}
+.log td:first-child{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.deny{background:#FBE4E4;color:#7E1D1D;border-radius:12px;padding:14px 16px;font-weight:600}
+.note{background:#FFF6E0;border:1px solid #F1DDA6;border-radius:12px;padding:12px 14px;font-size:14px;color:#5C4500}
+.sw{width:46px;height:28px;border-radius:999px;border:none;background:#A9B7B3;cursor:pointer;display:inline-flex;padding:3px;flex:none}
+.sw:before{content:"";width:22px;height:22px;border-radius:50%;background:#fff}
+.sw[aria-pressed=true]{background:var(--c);justify-content:flex-end}
+.sw[disabled]{opacity:.5;cursor:default}
+#modal{position:fixed;inset:0;background:rgba(15,20,35,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+#modal.on{display:flex}
+#modal .box{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:520px}
+#modal h3{font-size:20px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.sec{margin-top:28px}
+.sec h2{font-size:22px;margin-bottom:10px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+/* ---------- инфостраницы ---------- */
+.hero{background:var(--dark);color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:40px;max-width:860px}
+.hero p{color:#D6E2F5;font-size:18px;max-width:760px;margin:14px 0 0}
+.role h3{font-size:19px;margin-bottom:8px}
+.role ul{margin:0;padding-left:20px}
+.role li{margin:5px 0;font-size:15px;color:#33434A}
+.cmp td:first-child{font-weight:700;width:24%}
+.yes{color:#1B6440;font-weight:800}
+.pk{display:flex;flex-direction:column;gap:12px}
+.pk.rec{border:2px solid var(--c)}
+.pk .pr{font-size:30px;font-weight:800}
+.pk ul{margin:0;padding-left:20px;font-size:15px}
+.pk li{margin:4px 0}
+.calc{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media (max-width:860px){
+ .app{flex-direction:column}
+ .side{width:auto;border-right:none;border-bottom:1px solid var(--line);flex-direction:row;overflow-x:auto;padding:10px;gap:6px;align-items:center}
+ .side .who{border:none;padding:0 8px 0 0;margin:0;flex:none}
+ .side .who span{display:none}
+ .side button.m{flex:none;padding:9px 12px;font-size:14px}
+ .side .bot{margin:0;padding:0;flex-direction:row;flex:none}
+ .cnt{padding:18px 14px 56px}
+ .hero h1{font-size:30px}
+}
+@media (max-width:640px){
+ #nav .l{display:none}
+ #nav .s{display:inline}
+ #nav .tabs{margin-left:0;display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #nav .in{gap:8px}
+ .cnt h1{font-size:24px}
+ .wrap{padding:24px 14px 56px}
+}
+</style>
+</head>
+<body>
+<header id="nav"><div class="in"><b>Meir Dental · сайт и система клиники</b>
+<nav class="tabs" aria-label="Разделы">
+<button type="button" data-view="system"><span class="l">Система (демо)</span><span class="s">Система</span></button>
+<button type="button" data-view="features"><span class="l">Возможности</span><span class="s">Возможности</span></button>
+<button type="button" data-view="together"><span class="l">Вместе с MacDent</span><span class="s">С MacDent</span></button>
+<button type="button" data-view="pricing"><span class="l">Прайс и окупаемость</span><span class="s">Прайс</span></button>
+</nav></div></header>
+
+<main>
+<section class="view" id="v-system"><div id="sys"></div></section>
+
+<section class="view" id="v-features">
+<div class="hero"><div class="wrap">
+<h1>Сайт, ИИ-администратор и кабинет главного врача для Meir Dental</h1>
+<p>Работает вместе с MacDent. Медицинские карты остаются в MacDent, как требует закон. Мы добавляем пациентов из интернета, ответы 24/7 и полный контроль над клиникой.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="#system" style="background:#fff;color:var(--dark);border-color:#fff">Открыть демо системы</a><a class="btn" href="https://talantttt.github.io/meir-dental/" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#7F9BE6">Посмотреть сайт клиники</a><a class="btn" href="#pricing" style="background:transparent;color:#fff;border-color:#7F9BE6">Цены</a></div>
+</div></div>
+<div class="wrap">
+<h2 style="font-size:26px">Что получает клиника</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card role"><h3>Сайт и онлайн-запись</h3><ul><li>Услуги, цены, врачи, отзывы и адрес</li><li>Пациент выбирает врача и свободное время</li><li>Заявка сразу у администратора</li><li>Казахский и русский язык</li></ul></div>
+<div class="card role"><h3>ИИ-администратор 24/7</h3><ul><li>Отвечает в WhatsApp и на сайте ночью и в выходные</li><li>Называет цены, адрес и график, записывает</li><li>Казахский, русский и английский</li><li>Сложные вопросы передаёт администратору</li></ul></div>
+<div class="card role"><h3>WhatsApp для пациентов</h3><ul><li>Подтверждение записи</li><li>Напоминания за 24 и за 2 часа</li><li>Перенос и отмена кнопкой</li><li>Просьба об отзыве в 2ГИС после визита</li></ul></div>
+<div class="card role"><h3>Маркетинг</h3><ul><li>Откуда приходят пациенты и сколько приносят</li><li>Приглашение тех, кто не был больше полугода</li><li>Больше отзывов в 2ГИС и Google</li><li>Стоимость пациента по каждой рекламе</li></ul></div>
+</div>
+
+<h2 style="font-size:26px;margin-top:40px">Кабинеты по ролям</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card role"><h3>Главный врач</h3><ul><li>Обзор клиники в реальном времени</li><li>Заявки, записи, неявки и выручка по каждому врачу</li><li>Расчёт зарплаты врачей по схеме клиники</li><li>Журнал: кто, когда и что сделал</li><li>Выдаёт и забирает доступы сотрудникам</li><li>Вечерняя сводка дня в WhatsApp</li></ul></div>
+<div class="card role"><h3>Врач</h3><ul><li>Свой день: пациенты по времени, кто пришёл</li><li>Только свои пациенты и своё расписание</li><li>Закрывает приём, сумма сразу у администратора</li><li>Свои показатели и зарплата, без чужих цифр</li></ul></div>
+<div class="card role"><h3>Администратор</h3><ul><li>Заявки с сайта, WhatsApp, Instagram и 2ГИС в одном списке</li><li>Видит переписку ИИ с пациентом</li><li>Расписание врачей, запись и перенос</li><li>Приём оплаты: наличные, Kaspi, карта</li></ul></div>
+<div class="card role"><h3>Пациент</h3><ul><li>Записывается на сайте или в WhatsApp в любое время</li><li>Получает ответ сразу, даже ночью</li><li>Получает напоминания и может перенести запись</li></ul></div>
+</div>
+
+<h2 style="font-size:26px;margin-top:40px">Безопасность</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3 style="font-size:17px;margin-bottom:6px">Личный вход</h3><p class="mut" style="margin:0">У каждого сотрудника свой логин и пароль. Для главного врача можно включить вход с кодом в WhatsApp. После 15 минут бездействия система выходит сама.</p></div>
+<div class="card"><h3 style="font-size:17px;margin-bottom:6px">Журнал без удаления</h3><p class="mut" style="margin:0">Вход, запись, перенос, оплата, работа с заявками, смена доступов и схемы зарплаты. Записи журнала не может удалить никто, даже главный врач.</p></div>
+<div class="card"><h3 style="font-size:17px;margin-bottom:6px">Данные в Казахстане</h3><p class="mut" style="margin:0">Сервер в Казахстане и согласие пациента на обработку данных, как требует закон о персональных данных. Каждый день резервная копия.</p></div>
+<div class="card"><h3 style="font-size:17px;margin-bottom:6px">Медицина остаётся в MacDent</h3><p class="mut" style="margin:0">Зубная формула, диагнозы и протоколы ведутся в MacDent. У нас только контакты, заявки, записи и оплаты.</p></div>
+</div>
+
+<h2 style="font-size:26px;margin-top:40px">Как проходит запуск</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card"><b>1. Неделя 1</b><p class="mut" style="margin:6px 0 0">Собираем услуги, цены, врачей и фото для сайта. Обсуждаем роли, доступы и схему зарплаты.</p></div>
+<div class="card"><b>2. Неделя 2</b><p class="mut" style="margin:6px 0 0">Запускаем сайт и WhatsApp. Обучаем ИИ на ценах и ответах клиники. Создаём логины сотрудникам.</p></div>
+<div class="card"><b>3. Неделя 3</b><p class="mut" style="margin:6px 0 0">Обучаем администраторов и врачей. Проверяем, как заявки попадают в MacDent.</p></div>
+<div class="card"><b>4. Запуск</b><p class="mut" style="margin:6px 0 0">Клиника работает с новыми пациентами из интернета. MacDent всё это время работает как обычно. Поддержка и правки входят в ежемесячную плату.</p></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-together"><div class="wrap">
+<h1 style="font-size:34px">Вместе с MacDent</h1>
+<p class="lead">MacDent остаётся официальной медицинской системой клиники. Мы его не заменяем, а добавляем то, чего в нём нет: пациентов из интернета, ответы 24/7 и контроль для главного врача.</p>
+
+<div class="split" style="margin-top:22px">
+<div class="card"><h2 style="font-size:20px">Остаётся в MacDent</h2><ul>
+<li>Медицинские карты пациентов</li>
+<li>Зубная формула, диагнозы по МКБ-10, протоколы лечения</li>
+<li>Форма 058/у и другие медицинские документы</li>
+<li>Передача данных в электронный паспорт здоровья</li>
+<li>Договор с поставщиком медицинской цифровой системы для лицензии</li>
+<li>Модули MacDent, которыми клиника уже пользуется</li></ul></div>
+<div class="card" style="border:2px solid var(--c)"><h2 style="font-size:20px">Добавляем мы</h2><ul>
+<li>Сайт клиники с онлайн-записью</li>
+<li>ИИ-администратор в WhatsApp и на сайте 24/7</li>
+<li>Подтверждения, напоминания, перенос записи и просьба об отзыве</li>
+<li>Все заявки с сайта, WhatsApp, Instagram и 2ГИС в одном месте</li>
+<li>Кабинеты врачей, администратора и главного врача</li>
+<li>Журнал действий без удаления</li>
+<li>Расчёт зарплаты врачей по схеме клиники</li>
+<li>Маркетинг и возврат пациентов, которые давно не были</li></ul></div>
+</div>
+
+<div class="note" style="margin-top:20px;font-size:15px"><b>Почему медицинская часть остаётся в MacDent.</b> С 12 июля 2026 года для лицензии клиника должна работать с признанным поставщиком медицинской цифровой системы. MacDent такой поставщик. Поэтому медицинские данные остаются у него, и риска для лицензии нет.</div>
+
+<h2 style="font-size:26px;margin-top:36px">Как наша система связана с MacDent</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3 style="font-size:18px;margin-bottom:6px">Если MacDent даёт обмен данными</h3><p class="mut" style="margin:0">Записи с сайта и из WhatsApp попадают в расписание MacDent сами, а приёмы и оплаты из MacDent приходят в кабинет главного врача. Это уточняем с поддержкой MacDent до запуска.</p></div>
+<div class="card"><h3 style="font-size:18px;margin-bottom:6px">Если обмена нет</h3><p class="mut" style="margin:0">Администратор переносит заявку в MacDent и нажимает «Внесено в MacDent», а главный врач видит, что ещё не перенесено. Выручку и оплаты загружаем из выгрузки MacDent в Excel: на сайте MacDent указано, что финансовые данные выгружаются в один клик.</p></div>
+</div>
+<p class="mut" style="margin-top:16px">Клиника продолжает платить за MacDent как сейчас. Наш пакет — отдельная плата за сайт, ИИ, заявки и кабинеты.</p>
+</div></section>
+
+<section class="view" id="v-pricing"><div class="wrap">
+<h1 style="font-size:34px">Прайс для Meir Dental</h1>
+<p class="lead">Три пакета. Все работают вместе с MacDent, число врачей и сотрудников не ограничено. Цены действительны до 10 января 2027 года.</p>
+<div class="grid" style="margin-top:22px" id="pkgs"></div>
+<p class="mut" style="margin-top:12px">Кабинеты, заявки и журнал можно добавить и к пакету «Сайт + запись», без ИИ: 590 000 ₸ за запуск и 69 000 ₸ в месяц.</p>
+
+<div class="card sec" style="margin-top:28px">
+<h2>Калькулятор: когда окупится</h2>
+<p class="mut" style="margin:0 0 16px">Подставьте свои цифры. Считаем только новых пациентов, которые пришли с сайта, из WhatsApp и от ИИ-администратора.</p>
+<div class="calc">
+<div style="display:flex;flex-direction:column;gap:14px">
+<label class="f">Новых пациентов в месяц с сайта и WhatsApp<input id="c-n" type="number" min="0" step="1" value="10" inputmode="numeric"></label>
+<label class="f">Средний чек первого визита, ₸<input id="c-chk" type="number" min="0" step="1000" value="25000" inputmode="numeric"></label>
+<label class="f">Пакет<select id="c-pkg"><option value="site">Сайт + запись</option><option value="ai">Сайт + ИИ</option><option value="ctrl" selected>Клиника под контролем</option></select></label>
+</div>
+<div id="c-out"></div>
+</div>
+</div>
+
+<div class="card sec" style="margin-top:20px">
+<h2>Из чего складывается ежемесячная плата</h2>
+<div id="mon"></div>
+</div>
+</div></section>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t"><div class="box" id="mbox"></div></div>
+
+<script>
+/* ================= данные ================= */
+const KEY='meir-system-demo-2',H=36e5,D=864e5;
+const DOCS=[['d1','Мейіржан Аманович','#2F4FA3'],['d2','Адиль Муратович','#1D7A6C'],['d3','Расул Азизович','#B5651D'],['d4','Ержан Ахметұлы','#7A3FA0'],['d5','Ермахан Серікұлы','#A3344E'],['d6','Маржан','#3F6E2A']];
+const USERS=[{id:'chief',name:'Главный врач',role:'chief',login:'chief',color:'#1B2340'},{id:'adm',name:'Администратор',role:'admin',login:'admin',color:'#5B7A8C'}].concat(DOCS.map(d=>({id:d[0],name:d[1],role:'doctor',login:d[0],color:d[2]})));
+const ROLE={chief:'Главный врач · полный доступ',admin:'Администратор',doctor:'Врач'};
+const PERMS=[['allPatients','Видит всех пациентов'],['allSchedule','Видит расписание всех врачей'],['editSchedule','Записывает и переносит'],['leads','Заявки и переписка'],['payments','Принимает оплату'],['finance','Выручка и отчёты клиники'],['salary','Зарплата врачей'],['marketing','Маркетинг'],['journal','Журнал действий'],['access','Управляет доступами']];
+const DEF={chief:{allPatients:1,allSchedule:1,editSchedule:1,leads:1,payments:1,finance:1,salary:1,marketing:1,journal:1,access:1},admin:{allPatients:1,allSchedule:1,editSchedule:1,leads:1,payments:1},doctor:{}};
+const SERV=[['cons','Консультация и осмотр',5000],['xray','Прицельный снимок',3000],['caries','Лечение кариеса',25000],['pulp','Лечение каналов',45000],['clean','Профессиональная чистка',20000],['extr','Удаление зуба',15000],['crown','Коронка',90000],['impl','Имплантация',250000]];
+const CH=['Сайт','WhatsApp','Instagram','2ГИС'];
+const LNAMES=['Әсем Б.','Ерболат Қ.','Светлана П.','Нұржан А.','Аружан С.','Дмитрий К.','Айдана М.','Ғалым Т.','Зарина Ө.','Максат Е.','Томирис Н.','Елена В.','Бекзат Ж.','Алтынай Д.'];
+const WANT=[['cons','Хочу записаться на консультацию'],['caries','Болит зуб, можно сегодня или завтра?'],['clean','Сколько стоит чистка?'],['impl','Сколько стоит имплант под ключ?'],['crown','Нужна коронка, какая цена?'],['clean','Можно на чистку в субботу?'],['pulp','Сколько стоит лечение каналов?']];
+const OLDN=['Серик Д.','Анна Ф.','Жандос К.','Меруерт А.','Ильяс Б.','Татьяна Р.','Ғалия С.','Ринат Х.'];
+const PNAMES=['Айгерим С.','Ерлан Т.','Мадина К.','Данияр А.','Сауле Б.','Жанна М.','Тимур Н.','Алия Р.','Нурлан Б.','Асель Ж.','Бауыржан О.','Дина Ш.','Арман К.','Гульнара Е.','Олжас М.','Камила Д.','Руслан Ж.','Айжан Т.','Марат С.','Индира Х.','Санжар П.','Лаура А.','Ақбота Н.','Виктор Л.'];
+const SRC=['2ГИС','Instagram','Сайт','WhatsApp','Повторный'];
+const ST={planned:['Записан','#DCE8FB','#1D4597'],came:['На приёме','#FDF0D5','#7A4B00'],done:['Принят','#D7F0E3','#1B6440'],noshow:['Не пришёл','#F6DCDC','#8A2323']};
+const PAY=[['cash','Наличные'],['kaspi','Kaspi'],['card','Карта']];
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const p2=n=>String(n).padStart(2,'0');
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],WD=['вс','пн','вт','ср','чт','пт','сб'];
+const day0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();};
+const at=(base,dd,h)=>{const d=new Date(day0(base));d.setDate(d.getDate()+dd);d.setHours(h,0,0,0);return d.getTime();};
+const dm=t=>{const d=new Date(t);return d.getDate()+' '+MON[d.getMonth()];};
+const hm=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes());};
+const dt=t=>dm(t)+', '+hm(t);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const doc=id=>DOCS.find(d=>d[0]===id);
+const user=id=>USERS.find(u=>u.id===id);
+const serv=id=>SERV.find(s=>s[0]===id);
+const ini=n=>n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const WS=[].concat(...[['cons',6],['caries',7],['clean',5],['xray',4],['pulp',3],['extr',3],['crown',1],['impl',1]].map(([k,n])=>Array(n).fill(k)));
+function fresh(){
+ const R=rng(20261220),pick=a=>a[Math.floor(R()*a.length)],now=Date.now();
+ const ph=()=>'+7 7'+Math.floor(R()*9)+'• ••• '+p2(Math.floor(R()*90)+10)+' '+p2(Math.floor(R()*90)+10);
+ const patients=PNAMES.map((n,i)=>({id:'p'+(i+1),name:n,phone:ph(),year:1965+Math.floor(R()*42),doc:DOCS[i%6][0],src:pick(SRC),last:null,inv:null}));
+ OLDN.forEach((n,i)=>patients.push({id:'p'+(PNAMES.length+i+1),name:n,phone:ph(),year:1965+Math.floor(R()*42),doc:DOCS[i%6][0],src:pick(SRC),last:at(now,-(190+Math.floor(R()*230)),11),inv:null}));
+ const appts=[],visits=[];let id=1;
+ for(let dd=-34;dd<=6;dd++){for(const d of DOCS){const used=new Set();const n=2+Math.floor(R()*3);for(let k=0;k<n;k++){let h=10+Math.floor(R()*10);if(used.has(h))continue;used.add(h);
+  const own=patients.filter(p=>p.doc===d[0]&&!p.last);const p=pick(own);const s=pick(WS);
+  const t=at(now,dd,h);let st='planned';if(t+H<now)st=R()<.1?'noshow':'done';
+  const a={id:id++,pid:p.id,did:d[0],t,sid:s,st};appts.push(a);
+  if(st==='done'){const sv=serv(s);visits.push({id:'v'+a.id,aid:a.id,pid:p.id,did:d[0],t,sid:s,sum:sv[2],note:'',paid:dd<-1||R()<.65?pick(['cash','kaspi','kaspi','card']):null,by:d[0]});}}}}
+ const leads=[];let lid=1;
+ for(let dd=-6;dd<=0;dd++){const n=2+Math.floor(R()*3);for(let k=0;k<n;k++){const h=8+Math.floor(R()*16),t=at(now,dd,h)+Math.floor(R()*50)*6e4;if(t>now)continue;const w=pick(WANT);
+  const st=dd===0?(R()<.5?'new':'booked'):(R()<.78?'booked':'lost');
+  leads.push({id:'l'+(lid++),t,ch:pick(CH),name:pick(LNAMES),phone:ph(),sid:w[0],msg:w[1],st,md:st==='booked'&&(dd<-1||R()<.4),off:h<9||h>=20||new Date(t).getDay()===0,did:pick(DOCS)[0],bt:at(t,1,11+Math.floor(R()*7)),pid:null});}}
+ leads.sort((a,b)=>b.t-a.t);
+ const log=[];const L=(t,u,a,o)=>log.push({t,u,a,o});
+ leads.filter(l=>l.off).forEach(l=>L(l.t+6e4,'ai','Ответил на заявку',l.name+' · '+l.ch));
+ leads.filter(l=>l.md).forEach(l=>L(Math.min(now,l.t+3*H),'adm','Внёс запись в MacDent',l.name));
+ L(at(now,0,9)+12*6e4,'adm','Вход в систему','');L(at(now,0,9)+40*6e4,'d2','Вход в систему','');L(at(now,0,9)+41*6e4,'d2','Открыл карточку пациента',patients[1].name);
+ L(at(now,0,9)+55*6e4,'adm','Записал пациента',patients[6].name+' → '+DOCS[0][1]);L(at(now,-1,19)+20*6e4,'chief','Выгрузил отчёт','Выручка за месяц');
+ log.sort((a,b)=>b.t-a.t);
+ const perms={};USERS.forEach(u=>perms[u.id]=Object.assign({},DEF[u.role]));
+ const sal={};DOCS.forEach((d,i)=>sal[d[0]]={pct:[35,30,30,30,30,25][i],hi:15});
+ return {v:3,patients,appts,visits,leads,log,perms,sal,user:null,page:null,next:id,day:day0(now),wall:now};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+if(!S||S.v!==3||Math.abs(Date.now()-(S.wall||0))>12*H)S=fresh();
+function save(){S.wall=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ================= права ================= */
+const me=()=>S.user&&user(S.user);
+const can=(p,u=me())=>!!(u&&S.perms[u.id]&&S.perms[u.id][p]);
+const isDoc=()=>me()&&me().role==='doctor';
+const myPatientIds=()=>{const id=S.user,d=day0(Date.now());return new Set(S.patients.filter(p=>p.doc===id).map(p=>p.id).concat(S.appts.filter(a=>a.did===id&&a.t>=d&&(a.st==='planned'||a.st==='came')).map(a=>a.pid)));};
+function seePatient(p){if(!me())return false;if(can('allPatients'))return true;return isDoc()&&myPatientIds().has(p.id);}
+const visibleDocs=()=>can('allSchedule')?DOCS:DOCS.filter(d=>d[0]===S.user);
+function log(a,o=''){S.log.unshift({t:Date.now(),u:S.user,a,o});S.log=S.log.slice(0,400);}
+let toastT;function toast(x){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=x;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2600);}
+
+/* ================= вход ================= */
+let pickU='chief';
+function loginView(){const u=user(pickU);
+ return `<div class="login"><h1 style="font-size:32px">Вход в систему Meir Dental</h1>
+ <p class="lead">Выберите сотрудника и войдите. В каждом кабинете видно только то, что разрешено этой роли. Все действия попадают в журнал главного врача.</p>
+ <div class="users" role="group" aria-label="Сотрудники">${USERS.map(x=>`<button type="button" class="ucard" data-a="pick" data-id="${x.id}" aria-pressed="${x.id===pickU}"><span class="av" style="background:${x.color}">${x.role==='chief'?'ГВ':x.role==='admin'?'АД':ini(x.name)}</span><span><b>${esc(x.name)}</b><span>${ROLE[x.role]}</span></span></button>`).join('')}</div>
+ <form class="card" style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end" data-f="login">
+ <label class="f" style="flex:1 1 200px">Логин<input value="${esc(u.login)}" readonly autocomplete="off"></label>
+ <label class="f" style="flex:1 1 200px">Пароль<input type="password" value="demo-demo" readonly autocomplete="off"></label>
+ <button class="btn p" style="flex:0 0 auto">Войти как ${esc(u.name)}</button></form>
+ <p class="mut" style="margin-top:12px">Это демо: пациенты, заявки, цены и данные условные и хранятся только в этом браузере. В настоящей системе у каждого сотрудника свой пароль.</p>
+ <button type="button" class="btn g sm" data-a="reset" style="margin-top:4px">Сбросить демо</button></div>`;}
+
+/* ================= приложение ================= */
+function menu(){const r=me().role;const m=[];
+ if(r==='chief')m.push(['overview','Обзор клиники']);
+ if(r==='doctor')m.push(['myday','Мой день']);
+ if(can('leads')){const n=S.leads.filter(l=>l.st==='new').length;m.push(['leads','Заявки'+(n?` <span class="tag" style="background:#FDF0D5;color:#7A4B00">${n}</span>`:'')]);}
+ m.push(['schedule',can('allSchedule')?'Расписание':'Моё расписание']);
+ m.push(['patients',can('allPatients')?'Пациенты':'Мои пациенты']);
+ if(can('payments')){const n=S.visits.filter(v=>!v.paid).length;m.push(['payments','Оплаты'+(n?` <span class="tag" style="background:#FDF0D5;color:#7A4B00">${n}</span>`:'')]);}
+ if(can('finance')||r==='doctor')m.push(['reports',can('finance')?'Отчёты':'Мои показатели']);
+ if(can('salary'))m.push(['salary','Зарплата врачей']);
+ if(can('marketing'))m.push(['marketing','Маркетинг']);
+ if(can('journal'))m.push(['journal','Журнал действий']);
+ if(can('access'))m.push(['access','Сотрудники и доступы']);
+ return m;}
+function appView(){const u=me(),m=menu();if(S.page!=='patient'&&!m.some(x=>x[0]===S.page))S.page=m[0][0];
+ return `<div class="app"><aside class="side" aria-label="Меню кабинета"><div class="who"><span class="av" style="background:${u.color}">${u.role==='chief'?'ГВ':u.role==='admin'?'АД':ini(u.name)}</span><div><b>${esc(u.name)}</b><span>${ROLE[u.role]}</span></div></div>
+ ${m.map(x=>`<button type="button" class="m" data-a="page" data-p="${x[0]}" ${x[0]===S.page||(S.page==='patient'&&x[0]==='patients')?'aria-current="page"':''}>${x[1]}</button>`).join('')}
+ <div class="bot"><button type="button" class="btn g sm" data-a="logout">Выйти</button></div></aside>
+ <div class="cnt" id="cnt">${PAGES[S.page]()}</div></div>`;}
+
+const apptsOn=(day,did)=>S.appts.filter(a=>day0(a.t)===day&&(!did||a.did===did));
+const visitOf=a=>S.visits.find(v=>v.aid===a.id);
+const monthFrom=()=>Date.now()-30*D;
+function stats(did){const A=S.appts.filter(a=>a.t>=monthFrom()&&a.t<=Date.now()&&(!did||a.did===did));const V=S.visits.filter(v=>v.t>=monthFrom()&&(!did||v.did===did));
+ const rev=V.reduce((s,v)=>s+v.sum,0),done=A.filter(a=>a.st==='done').length,no=A.filter(a=>a.st==='noshow').length;
+ return {rev,done,no,noPct:A.length?Math.round(no/A.length*100):0,avg:V.length?rev/V.length:0,unpaid:V.filter(v=>!v.paid).reduce((s,v)=>s+v.sum,0)};}
+const stTag=st=>`<span class="tag" style="background:${ST[st][1]};color:${ST[st][2]}">${ST[st][0]}</span>`;
+
+const PAGES={
+ overview(){const today=day0(Date.now()),T=apptsOn(today),s=stats(),revT=S.visits.filter(v=>day0(v.t)===today).reduce((a,v)=>a+v.sum,0);
+  return `<h1>Обзор клиники</h1><p class="mut">Сегодня, ${dm(Date.now())}. Данные всех врачей в реальном времени.</p>
+  <div class="kpis"><div class="kpi"><span>Записей сегодня</span><b>${T.length}</b></div><div class="kpi"><span>Приняты</span><b>${T.filter(a=>a.st==='done').length}</b></div><div class="kpi"><span>Не пришли</span><b>${T.filter(a=>a.st==='noshow').length}</b></div><div class="kpi"><span>Выручка сегодня</span><b>${fmt(revT)} ₸</b></div></div>
+  <div class="kpis" style="margin-top:0"><div class="kpi"><span>Выручка за 30 дней</span><b>${fmt(s.rev)} ₸</b></div><div class="kpi"><span>Приёмов за 30 дней</span><b>${s.done}</b></div><div class="kpi"><span>Неявки</span><b>${s.noPct}%</b></div><div class="kpi"><span>Не оплачено</span><b>${fmt(s.unpaid)} ₸</b></div></div>
+  <div class="kpis" style="margin-top:0"><div class="kpi"><span>Новые заявки</span><b>${S.leads.filter(l=>l.st==='new').length}</b></div><div class="kpi"><span>Заявок за 7 дней</span><b>${S.leads.length}</b></div><div class="kpi"><span>ИИ ответил вне рабочего времени</span><b>${S.leads.filter(l=>l.off).length}</b></div><div class="kpi"><span>Не внесено в MacDent</span><b>${S.leads.filter(l=>l.st==='booked'&&!l.md).length}</b></div></div>
+  <div class="sec"><h2>Врачи сегодня</h2><div class="tw"><table><thead><tr><th>Врач</th><th>Записей</th><th>Принято</th><th>Не пришли</th><th>Выручка</th><th>Следующий пациент</th></tr></thead><tbody>
+  ${DOCS.map(d=>{const A=apptsOn(today,d[0]),nx=A.filter(a=>a.st==='planned').sort((a,b)=>a.t-b.t)[0],r=S.visits.filter(v=>v.did===d[0]&&day0(v.t)===today).reduce((x,v)=>x+v.sum,0);return `<tr><td><b>${esc(d[1])}</b></td><td>${A.length}</td><td>${A.filter(a=>a.st==='done').length}</td><td>${A.filter(a=>a.st==='noshow').length}</td><td>${fmt(r)} ₸</td><td>${nx?hm(nx.t)+' · '+esc(pat(nx.pid).name):'—'}</td></tr>`;}).join('')}
+  </tbody></table></div></div>
+  <div class="sec"><h2>Последние действия</h2>${logTable(S.log.slice(0,6))}<button type="button" class="btn sm" data-a="page" data-p="journal" style="margin-top:10px">Весь журнал</button></div>`;},
+ myday(){const today=day0(Date.now()),A=apptsOn(today,S.user).sort((a,b)=>a.t-b.t),s=stats(S.user);
+  return `<h1>Мой день</h1><p class="mut">${dm(Date.now())}. Видны только ваши пациенты.</p>
+  <div class="kpis"><div class="kpi"><span>Пациентов сегодня</span><b>${A.length}</b></div><div class="kpi"><span>Принято</span><b>${A.filter(a=>a.st==='done').length}</b></div><div class="kpi"><span>Моя выручка за 30 дней</span><b>${fmt(s.rev)} ₸</b></div></div>
+  <div class="list">${A.length?A.map(apptRow).join(''):'<div class="card">На сегодня записей нет.</div>'}</div>`;},
+ schedule(){const days=[];for(let i=-1;i<7;i++)days.push(at(Date.now(),i,0));if(!days.includes(S.day))S.day=days[1];const ds=visibleDocs();
+  const rows=[];for(let h=10;h<20;h++){rows.push(`<tr><td>${p2(h)}:00</td>${ds.map(d=>{const t=at(S.day,0,h),a=S.appts.find(x=>x.did===d[0]&&x.t===t);
+   if(a){const p=pat(a.pid),v=visitOf(a);return `<td><button type="button" class="slot" data-a="appt" data-id="${a.id}" style="background:${ST[a.st][1]};color:${ST[a.st][2]}"><b>${esc(p.name)}</b>${esc(serv(a.sid)[1])}${v&&!v.paid?' · к оплате':''}</button></td>`;}
+   return `<td>${can('editSchedule')&&t>Date.now()?`<button type="button" class="slot empty" data-a="new" data-d="${d[0]}" data-t="${t}" aria-label="Записать к ${esc(d[1])} на ${p2(h)}:00">+</button>`:'<span class="slot none"></span>'}</td>`;}).join('')}</tr>`);}
+  return `<h1>${can('allSchedule')?'Расписание врачей':'Моё расписание'}</h1><p class="mut">${can('editSchedule')?'Нажмите на свободное время, чтобы записать пациента, или на запись, чтобы открыть её. Если MacDent даёт обмен данными, расписание совпадает с MacDent.':'Записывает и переносит администратор. Вы видите только свои записи.'}</p>
+  <div class="days" role="group" aria-label="День">${days.map(t=>`<button type="button" data-a="day" data-t="${t}" aria-pressed="${t===S.day}">${WD[new Date(t).getDay()]}, ${dm(t)}</button>`).join('')}</div>
+  <div class="tw" style="max-height:640px"><table class="sch"><thead><tr><th>Время</th>${ds.map(d=>`<th>${esc(d[1])}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;},
+ patients(){const list=S.patients.filter(seePatient);
+  return `<h1>${can('allPatients')?'Пациенты':'Мои пациенты'}</h1><p class="mut">${can('allPatients')?'Вся база клиники: '+list.length+' пациентов.':'Только ваши пациенты (вы лечащий врач) и те, кто записан к вам на сегодня или позже: '+list.length+'.'}</p>
+  <label class="f" style="max-width:420px;margin:14px 0"><span>Поиск по имени</span><input data-k="q" placeholder="Например, Айгерим" autocomplete="off" value="${esc(qv)}"></label>
+  <div class="list" id="plist">${plist(list)}</div>`;},
+ patient(){const p=pat(S.pid);if(!p||!seePatient(p))return `<div class="deny">Нет доступа к этому пациенту.</div>`;
+  const V=S.visits.filter(v=>v.pid===p.id).sort((a,b)=>b.t-a.t),A=S.appts.filter(a=>a.pid===p.id&&a.t>Date.now()-H).sort((a,b)=>a.t-b.t),lv=lastVisit(p);
+  return `<button type="button" class="btn g sm" data-a="page" data-p="patients">← К списку</button>
+  <h1 style="margin-top:14px">${esc(p.name)}</h1><p class="mut">${esc(p.phone)}${p.year?' · '+p.year+' г.р.':''} · лечащий врач: ${esc(doc(p.doc)[1])} · откуда: ${esc(p.src)}${lv?' · последний визит: '+dm(lv)+' '+new Date(lv).getFullYear():''}</p>
+  <p style="margin:6px 0 0"><span class="tag" style="background:#D7F0E3;color:#1B6440">Согласие на обработку данных получено</span></p>
+  <div class="note sec">Медицинская карта (зубная формула, диагнозы, протоколы) ведётся в MacDent, официальной медицинской системе клиники.</div>
+  <div class="sec"><h2>Записи</h2>${A.length?`<div class="list">${A.map(apptRow).join('')}</div>`:'<p class="mut">Будущих записей нет.</p>'}</div>
+  <div class="sec"><h2>Визиты и оплаты</h2>${V.length?`<div class="tw"><table><thead><tr><th>Дата</th><th>Врач</th><th>Услуга</th><th>Сумма</th><th>Оплата</th></tr></thead><tbody>${V.map(v=>`<tr><td>${dt(v.t)}</td><td>${esc(doc(v.did)[1])}</td><td>${esc(serv(v.sid)[1])}${v.note?`<div class="mut">${esc(v.note)}</div>`:''}</td><td>${fmt(v.sum)} ₸</td><td>${v.paid?esc(PAY.find(x=>x[0]===v.paid)[1]):can('payments')?`<button type="button" class="btn sm" data-a="pay" data-id="${v.id}">Принять оплату</button>`:'<span class="tag" style="background:#FDF0D5;color:#7A4B00">к оплате</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Визитов в этой системе пока нет.</p>'}</div>`;},
+ payments(){const U=S.visits.filter(v=>!v.paid).sort((a,b)=>b.t-a.t),P=S.visits.filter(v=>v.paid&&day0(v.t)===day0(Date.now()));
+  return `<h1>Оплаты</h1><p class="mut">Врач закрывает приём, сумма сразу появляется здесь. Администратор принимает оплату, главный врач видит её в отчёте.</p>
+  <div class="sec"><h2>Ждут оплаты: ${U.length}</h2><div class="list">${U.length?U.map(v=>`<div class="row"><div class="grow"><b>${esc(pat(v.pid).name)}</b><div class="mut">${dt(v.t)} · ${esc(serv(v.sid)[1])} · ${esc(doc(v.did)[1])}</div></div><b>${fmt(v.sum)} ₸</b><button type="button" class="btn p sm" data-a="pay" data-id="${v.id}">Принять оплату</button></div>`).join(''):'<div class="card">Все приёмы оплачены.</div>'}</div></div>
+  <div class="sec"><h2>Оплачено сегодня: ${fmt(P.reduce((s,v)=>s+v.sum,0))} ₸</h2>${['cash','kaspi','card'].map(k=>`<span class="tag" style="background:#E6ECEA;color:#33434A;margin:0 6px 6px 0">${PAY.find(x=>x[0]===k)[1]}: ${fmt(P.filter(v=>v.paid===k).reduce((s,v)=>s+v.sum,0))} ₸</span>`).join('')}</div>`;},
+ reports(){if(!can('finance')){const s=stats(S.user),V=S.visits.filter(v=>v.did===S.user&&v.t>=monthFrom());const by={};V.forEach(v=>by[v.sid]=(by[v.sid]||0)+v.sum);
+   return `<h1>Мои показатели</h1><p class="mut">За последние 30 дней. Показатели других врачей вам не видны.</p>
+   <div class="kpis"><div class="kpi"><span>Выручка</span><b>${fmt(s.rev)} ₸</b></div><div class="kpi"><span>Приёмов</span><b>${s.done}</b></div><div class="kpi"><span>Средний чек</span><b>${fmt(s.avg)} ₸</b></div><div class="kpi"><span>Неявки</span><b>${s.noPct}%</b></div><div class="kpi"><span>Моя зарплата</span><b>${fmt(sal(S.user).pay)} ₸</b></div></div>
+   <p class="mut">Зарплата по схеме клиники: ${S.sal[S.user].pct}% от услуг, ${S.sal[S.user].hi}% от имплантов и коронок.</p>
+   <div class="sec"><h2>По услугам</h2>${bars(Object.entries(by).map(([k,v])=>[serv(k)[1],v]))}</div>`;}
+  const rows=DOCS.map(d=>[d,stats(d[0])]),max=Math.max(...rows.map(r=>r[1].rev),1),by={},src={};
+  S.visits.filter(v=>v.t>=monthFrom()).forEach(v=>{by[v.sid]=(by[v.sid]||0)+v.sum;const s=pat(v.pid).src;src[s]=(src[s]||0)+v.sum;});
+  return `<h1>Отчёты клиники</h1><p class="mut">За последние 30 дней. Доступно только главному врачу.</p>
+  <div class="sec"><h2>По врачам</h2><div class="tw"><table><thead><tr><th>Врач</th><th>Выручка</th><th style="min-width:140px"></th><th>Приёмов</th><th>Средний чек</th><th>Неявки</th><th>Не оплачено</th></tr></thead><tbody>
+  ${rows.map(([d,s])=>`<tr><td><b>${esc(d[1])}</b></td><td>${fmt(s.rev)} ₸</td><td><div class="bar" style="width:${Math.round(s.rev/max*100)}%;background:${d[2]}"></div></td><td>${s.done}</td><td>${fmt(s.avg)} ₸</td><td>${s.noPct}%</td><td>${fmt(s.unpaid)} ₸</td></tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="grid sec"><div class="card"><h2>По услугам</h2>${bars(Object.entries(by).map(([k,v])=>[serv(k)[1],v]))}</div><div class="card"><h2>По источникам пациентов</h2>${bars(Object.entries(src))}</div></div>
+  <button type="button" class="btn sec" data-a="export">Выгрузить отчёт в Excel</button>`;},
+ leads(){const L=S.leads.filter(l=>!lf||l.st===lf),B=S.leads.filter(l=>l.st!=='new');
+  return `<h1>Заявки</h1><p class="mut">Все обращения с сайта, WhatsApp, Instagram и 2ГИС за 7 дней. ИИ-администратор отвечает сразу, даже ночью. Администратор записывает пациента и переносит запись в MacDent.</p>
+  <div class="kpis"><div class="kpi"><span>Новые</span><b>${S.leads.filter(l=>l.st==='new').length}</b></div><div class="kpi"><span>Заявок за 7 дней</span><b>${S.leads.length}</b></div><div class="kpi"><span>Записались</span><b>${B.length?Math.round(B.filter(l=>l.st==='booked').length/B.length*100):0}%</b></div><div class="kpi"><span>ИИ ответил вне рабочего времени</span><b>${S.leads.filter(l=>l.off).length}</b></div></div>
+  <div class="days" role="group" aria-label="Фильтр заявок">${[['','Все'],['new','Новые'],['booked','Записаны'],['lost','Отказ']].map(([k,n])=>`<button type="button" data-a="lf" data-s="${k}" aria-pressed="${lf===k}">${n}</button>`).join('')}</div>
+  <div class="list">${L.length?L.map(leadRow).join(''):'<div class="card">Заявок нет.</div>'}</div>`;},
+ salary(){const rows=DOCS.map(d=>[d,sal(d[0])]),tot=rows.reduce((a,[,s])=>({n:a.n+s.n,rev:a.rev+s.rev,pay:a.pay+s.pay}),{n:0,rev:0,pay:0});
+  return `<h1>Зарплата врачей</h1><p class="mut">За последние 30 дней, по закрытым приёмам. Схему каждого врача задаёт главный врач, изменения попадают в журнал.</p>
+  <div class="tw sec"><table><thead><tr><th>Врач</th><th>Схема</th><th>Приёмов</th><th>Выручка</th><th>Зарплата</th><th></th></tr></thead><tbody>
+  ${rows.map(([d,s])=>`<tr><td><b>${esc(d[1])}</b></td><td>${s.pct}% от услуг<div class="mut">${s.hi}% от имплантов и коронок</div></td><td>${s.n}</td><td>${fmt(s.rev)} ₸</td><td><b>${fmt(s.pay)} ₸</b></td><td><button type="button" class="btn g sm" data-a="saled" data-id="${d[0]}">Изменить схему</button></td></tr>`).join('')}
+  <tr><td><b>Итого</b></td><td></td><td><b>${tot.n}</b></td><td><b>${fmt(tot.rev)} ₸</b></td><td><b>${fmt(tot.pay)} ₸</b></td><td></td></tr></tbody></table></div>
+  <p class="mut">На импланты и коронки процент ниже, потому что в них дорогие материалы и работа лаборатории. Схему можно сделать любой: ставка плюс процент, процент за вычетом материалов, отдельная оплата ассистентам.</p>
+  <button type="button" class="btn" data-a="export">Выгрузить расчёт в Excel</button>`;},
+ marketing(){const byCh=CH.map(c=>{const L=S.leads.filter(l=>l.ch===c);return [c,L.length,L.filter(l=>l.st==='booked').length];}),src={};
+  S.visits.filter(v=>v.t>=monthFrom()).forEach(v=>{const s=pat(v.pid).src;src[s]=(src[s]||0)+v.sum;});
+  const old=oldPatients(),asked=S.visits.filter(v=>v.t>=monthFrom()).length;
+  return `<h1>Маркетинг</h1><p class="mut">Откуда приходят пациенты, сколько они приносят и кого пора пригласить снова.</p>
+  <div class="kpis"><div class="kpi"><span>Заявок за 7 дней</span><b>${S.leads.length}</b></div><div class="kpi"><span>Записались по заявкам</span><b>${S.leads.filter(l=>l.st==='booked').length}</b></div><div class="kpi"><span>Просьб об отзыве за 30 дней</span><b>${asked}</b></div><div class="kpi"><span>Давно не были</span><b>${old.length}</b></div></div>
+  <div class="grid sec"><div class="card"><h2>Заявки по каналам, 7 дней</h2><table><thead><tr><th>Канал</th><th>Заявок</th><th>Записались</th></tr></thead><tbody>${byCh.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h2>Выручка по источникам, 30 дней</h2>${bars(Object.entries(src))}</div></div>
+  <div class="sec"><h2>Давно не были: ${old.length}</h2><p class="mut">Пациенты, которые не приходили больше полугода и не записаны. Приглашение на осмотр уходит в WhatsApp.</p>
+  <div class="list">${old.map(p=>{const lv=lastVisit(p);return `<div class="row"><div class="grow"><b>${esc(p.name)}</b><div class="mut">Последний визит: ${dm(lv)} ${new Date(lv).getFullYear()} · врач: ${esc(doc(p.doc)[1])}</div></div>${p.inv?`<span class="tag" style="background:#D7F0E3;color:#1B6440">Приглашение отправлено ${dm(p.inv)}</span>`:`<button type="button" class="btn sm" data-a="inv" data-id="${p.id}">Пригласить в WhatsApp</button>`}</div>`;}).join('')}</div>
+  ${old.some(p=>!p.inv)?'<button type="button" class="btn p" data-a="invall" style="margin-top:12px">Пригласить всех</button>':''}</div>`;},
+ journal(){const L=S.log.filter(l=>(!jf.u||l.u===jf.u)&&(!jf.a||l.a===jf.a));const acts=[...new Set(S.log.map(l=>l.a))];
+  return `<h1>Журнал действий</h1><p class="mut">Каждое действие сотрудника записывается с временем. Записи нельзя изменить или удалить, даже главному врачу.</p>
+  <div class="two" style="margin:14px 0;max-width:640px"><label class="f">Сотрудник<select data-k="ju"><option value="">Все</option><option value="ai" ${jf.u==='ai'?'selected':''}>ИИ-администратор</option>${USERS.map(u=>`<option value="${u.id}" ${jf.u===u.id?'selected':''}>${esc(u.name)}</option>`).join('')}</select></label>
+  <label class="f">Действие<select data-k="ja"><option value="">Все</option>${acts.map(a=>`<option ${jf.a===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label></div>
+  ${logTable(L.slice(0,120))}`;},
+ access(){return `<h1>Сотрудники и доступы</h1><p class="mut">Включите или выключите право, и оно сразу действует в кабинете сотрудника. Изменение записывается в журнал. Права главного врача изменить нельзя.</p>
+  <div class="tw" style="margin-top:14px"><table><thead><tr><th>Сотрудник</th>${PERMS.map(p=>`<th style="white-space:normal;min-width:110px">${p[1]}</th>`).join('')}</tr></thead><tbody>
+  ${USERS.map(u=>`<tr><td><b>${esc(u.name)}</b><div class="mut">${ROLE[u.role]}</div></td>${PERMS.map(p=>`<td><button type="button" class="sw" data-a="perm" data-u="${u.id}" data-p="${p[0]}" aria-pressed="${!!S.perms[u.id][p[0]]}" aria-label="${esc(u.name)}: ${p[1]}" ${u.role==='chief'?'disabled':''}></button></td>`).join('')}</tr>`).join('')}
+  </tbody></table></div>
+  <div class="note" style="margin-top:14px">Попробуйте: включите администратору «Зарплата врачей», выйдите и войдите под ним. Затем найдите это изменение в журнале.</div>`;}
+};
+let qv='',jf={u:'',a:''},lf='';
+const lastVisit=p=>{const V=S.visits.filter(v=>v.pid===p.id);return V.length?Math.max(...V.map(v=>v.t)):p.last;};
+const oldPatients=()=>S.patients.filter(p=>{const lv=lastVisit(p);return lv&&lv<Date.now()-180*D&&!S.appts.some(a=>a.pid===p.id&&a.t>Date.now());}).sort((a,b)=>lastVisit(a)-lastVisit(b));
+function sal(did){const s=S.sal[did],V=S.visits.filter(v=>v.did===did&&v.t>=monthFrom());return {pct:s.pct,hi:s.hi,n:V.length,rev:V.reduce((a,v)=>a+v.sum,0),pay:V.reduce((a,v)=>a+v.sum*((v.sid==='impl'||v.sid==='crown')?s.hi:s.pct)/100,0)};}
+const LST={new:['Новая','#FDF0D5','#7A4B00'],booked:['Записан','#D7F0E3','#1B6440'],lost:['Отказ','#F6DCDC','#8A2323']};
+function leadRow(l){const st=LST[l.st];
+ return `<div class="row"><div class="grow"><b>${esc(l.name)}</b> <span class="tag" style="background:#E6ECEA;color:#33434A">${l.ch}</span>${l.off?` <span class="tag" style="background:#EEF2FB;color:#233C80">ИИ ответил в ${hm(l.t)}</span>`:''}
+ <div class="mut">${dt(l.t)} · «${esc(l.msg)}»${l.st==='booked'?' · записан к врачу '+esc(doc(l.did)[1])+', '+dt(l.bt):''}</div></div>
+ <span class="tag" style="background:${st[1]};color:${st[2]}">${st[0]}</span>
+ ${l.st==='booked'?(l.md?'<span class="tag" style="background:#D7F0E3;color:#1B6440">В MacDent ✓</span>':`<button type="button" class="btn sm" data-a="md" data-id="${l.id}">Внесено в MacDent</button>`):''}
+ ${l.st==='new'&&can('editSchedule')?`<button type="button" class="btn p sm" data-a="lbook" data-id="${l.id}">Записать</button><button type="button" class="btn g sm" data-a="llost" data-id="${l.id}">Отказ</button>`:''}
+ <button type="button" class="btn g sm" data-a="chat" data-id="${l.id}">Переписка</button></div>`;}
+const pat=id=>S.patients.find(p=>p.id===id);
+function plist(list){const q=qv.trim().toLowerCase();const L=list.filter(p=>!q||p.name.toLowerCase().includes(q));
+ return L.length?L.map(p=>{const nx=S.appts.filter(a=>a.pid===p.id&&a.t>Date.now()).sort((a,b)=>a.t-b.t)[0],un=S.visits.some(v=>v.pid===p.id&&!v.paid);return `<button type="button" class="row" data-a="open" data-id="${p.id}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><span class="av" style="background:${doc(p.doc)[2]}">${ini(p.name)}</span><span class="grow"><b>${esc(p.name)}</b><span class="mut" style="display:block">${esc(p.phone)} · врач: ${esc(doc(p.doc)[1])}</span></span>${un?'<span class="tag" style="background:#FDF0D5;color:#7A4B00">к оплате</span>':''}<span class="mut">${nx?'Запись: '+dt(nx.t):'Нет записи'}</span></button>`;}).join(''):'<div class="card">Никого не нашли.</div>';}
+function apptRow(a){const p=pat(a.pid),v=visitOf(a),mine=a.did===S.user;
+ const acts=[];if(a.st==='planned'&&a.t<Date.now()+2*H&&(can('editSchedule')||mine))acts.push(`<button type="button" class="btn sm" data-a="came" data-id="${a.id}">Пришёл</button>`,`<button type="button" class="btn g sm" data-a="noshow" data-id="${a.id}">Не пришёл</button>`);
+ if(a.st==='came'&&mine)acts.push(`<button type="button" class="btn p sm" data-a="closev" data-id="${a.id}">Закрыть приём</button>`);
+ if(seePatient(p))acts.push(`<button type="button" class="btn g sm" data-a="open" data-id="${p.id}">Карточка</button>`);
+ return `<div class="row"><b style="width:52px">${hm(a.t)}</b><div class="grow"><b>${esc(p.name)}</b><div class="mut">${esc(serv(a.sid)[1])} · ${esc(doc(a.did)[1])}${v&&!v.paid?' · к оплате':''}</div></div>${stTag(a.st)}${acts.join('')}</div>`;}
+function bars(arr){arr.sort((a,b)=>b[1]-a[1]);const m=Math.max(...arr.map(x=>x[1]),1);return arr.length?`<div style="display:flex;flex-direction:column;gap:10px">${arr.map(([k,v])=>`<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${esc(k)}</span><b>${fmt(v)} ₸</b></div><div class="bar" style="width:${Math.round(v/m*100)}%"></div></div>`).join('')}</div>`:'<p class="mut">Нет данных.</p>';}
+function logTable(L){return L.length?`<div class="tw"><table class="log"><thead><tr><th>Время</th><th>Сотрудник</th><th>Действие</th><th>Объект</th></tr></thead><tbody>${L.map(l=>{const u=l.u==='ai'?{name:'ИИ-администратор'}:user(l.u)||{name:'—'};return `<tr><td>${dt(l.t)}</td><td>${esc(u.name)}</td><td>${l.a==='Попытка доступа без прав'?`<b style="color:#8A2323">${esc(l.a)}</b>`:esc(l.a)}</td><td>${esc(l.o)}</td></tr>`;}).join('')}</tbody></table></div>`:'<p class="mut">Записей нет.</p>';}
+
+/* ================= модальные окна ================= */
+const modal=document.getElementById('modal'),mbox=document.getElementById('mbox');let lastFocus=null;
+function openM(html){lastFocus=document.activeElement;mbox.innerHTML=html;modal.classList.add('on');const f=mbox.querySelector('select,input,button');f&&f.focus();}
+function closeM(){modal.classList.remove('on');mbox.innerHTML='';lastFocus&&lastFocus.focus&&lastFocus.focus();}
+modal.addEventListener('click',e=>{if(e.target===modal)closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))closeM();});
+function newApptM(did,t){openM(`<h3 id="m-t">Запись: ${esc(doc(did)[1])}, ${WD[new Date(t).getDay()]} ${dt(t)}</h3><form data-f="newappt" data-d="${did}" data-t="${t}" style="display:flex;flex-direction:column;gap:12px">
+ <label class="f">Пациент<select data-k="pid">${S.patients.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.phone)}</option>`).join('')}</select></label>
+ <label class="f">Услуга<select data-k="sid">${SERV.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select></label>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p">Записать</button><button type="button" class="btn g" data-a="close">Отмена</button></div>
+ <p class="mut" style="margin:0">Пациент получит подтверждение в WhatsApp, напоминания уйдут сами.</p></form>`);}
+function apptM(a){const p=pat(a.pid),free=[];for(let h=10;h<20;h++){const t=at(a.t,0,h);if(t>Date.now()&&!S.appts.some(x=>x.did===a.did&&x.t===t))free.push(t);}
+ const mine=a.did===S.user,ed=can('editSchedule');
+ openM(`<h3 id="m-t">${esc(p.name)}</h3><p style="margin:0 0 8px">${WD[new Date(a.t).getDay()]}, ${dt(a.t)} · ${esc(doc(a.did)[1])}<br>${esc(serv(a.sid)[1])} · ${stTag(a.st)}</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+ ${seePatient(p)?`<button type="button" class="btn sm" data-a="open" data-id="${p.id}">Открыть карточку</button>`:''}
+ ${a.st==='planned'&&a.t<Date.now()+2*H&&(ed||mine)?`<button type="button" class="btn sm" data-a="came" data-id="${a.id}">Пришёл</button><button type="button" class="btn g sm" data-a="noshow" data-id="${a.id}">Не пришёл</button>`:''}
+ </div>
+ ${ed&&a.st==='planned'&&a.t>Date.now()?`<form data-f="move" data-id="${a.id}" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="f" style="flex:1 1 180px">Перенести на<select data-k="t">${free.map(t=>`<option value="${t}">${hm(t)}</option>`).join('')}</select></label><button class="btn" ${free.length?'':'disabled'}>Перенести</button></form>`:''}
+ <button type="button" class="btn g sm" data-a="close" style="margin-top:14px">Закрыть</button>`);}
+function freeSlots(did){const r=[];for(let dd=0;dd<4;dd++)for(let h=10;h<20;h++){const t=at(Date.now(),dd,h);if(t>Date.now()+H&&!S.appts.some(x=>x.did===did&&x.t===t))r.push(t);}return r.slice(0,16);}
+const slotOpts=did=>freeSlots(did).map(t=>`<option value="${t}">${WD[new Date(t).getDay()]}, ${dt(t)}</option>`).join('');
+function lbookM(l){openM(`<h3 id="m-t">Записать по заявке: ${esc(l.name)}</h3><p class="mut" style="margin:0 0 12px">${l.ch} · «${esc(l.msg)}»</p><form data-f="lbook" data-id="${l.id}" style="display:flex;flex-direction:column;gap:12px">
+ <label class="f">Врач<select data-k="did" id="lb-d">${DOCS.map(d=>`<option value="${d[0]}" ${d[0]===l.did?'selected':''}>${esc(d[1])}</option>`).join('')}</select></label>
+ <label class="f">Время<select data-k="t" id="lb-t">${slotOpts(l.did)}</select></label>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p">Записать</button><button type="button" class="btn g" data-a="close">Отмена</button></div>
+ <p class="mut" style="margin:0">Пациент получит подтверждение в WhatsApp. Затем перенесите запись в MacDent и нажмите «Внесено в MacDent».</p></form>`);}
+function chatM(l){const sv=serv(l.sid),M=[['p',l.msg],['ai',`Здравствуйте! Это администратор Meir Dental. ${sv[1]} — от ${fmt(sv[2])} ₸, точную цену врач назовёт после осмотра. Записать вас? Есть свободное время завтра.`]];
+ if(l.st==='booked')M.push(['p','Да, давайте'],['ai',`Записала вас на ${dt(l.bt)} к врачу ${doc(l.did)[1]}. Напоминание с адресом пришлю за день и за 2 часа до визита.`]);
+ else if(l.st==='lost')M.push(['p','Спасибо, я подумаю'],['ai','Хорошо! Если появятся вопросы, пишите сюда в любое время.']);
+ else M.push(['ai','Передала вашу заявку администратору, он свяжется с вами в рабочее время.']);
+ openM(`<h3 id="m-t">Переписка: ${esc(l.name)}</h3><p class="mut" style="margin:0 0 12px">${l.ch} · ${dt(l.t)}</p><div class="chat">${M.map(m=>`<div class="bub ${m[0]}">${m[0]==='ai'?'<b>ИИ-администратор</b>':''}${esc(m[1])}</div>`).join('')}</div>
+ <p class="mut" style="margin:12px 0 0">В демо переписка показана примером. ИИ отвечает по ценам и правилам клиники, сложные вопросы передаёт администратору.</p><button type="button" class="btn g sm" data-a="close" style="margin-top:14px">Закрыть</button>`);}
+function closeVM(a){const p=pat(a.pid);openM(`<h3 id="m-t">Закрыть приём: ${esc(p.name)}, ${hm(a.t)}</h3><form data-f="visit" data-id="${a.id}" style="display:flex;flex-direction:column;gap:12px">
+ <label class="f">Услуга<select data-k="sid">${SERV.map(s=>`<option value="${s[0]}" ${a.sid===s[0]?'selected':''}>${s[1]} — ${fmt(s[2])} ₸</option>`).join('')}</select></label>
+ <label class="f">Комментарий для администратора<input data-k="note" placeholder="Например: следующий визит через неделю" autocomplete="off"></label>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p">Закрыть приём</button><button type="button" class="btn g" data-a="close">Отмена</button></div>
+ <p class="mut" style="margin:0">Лечение и диагноз врач записывает в MacDent. Здесь только услуга и сумма: она сразу появится у администратора в «Оплатах».</p></form>`);}
+function salM(did){const s=S.sal[did];openM(`<h3 id="m-t">Схема зарплаты: ${esc(doc(did)[1])}</h3><form data-f="sal" data-id="${did}" style="display:flex;flex-direction:column;gap:12px">
+ <label class="f">Процент от услуг<input data-k="pct" type="number" min="0" max="100" value="${s.pct}" inputmode="numeric"></label>
+ <label class="f">Процент от имплантов и коронок<input data-k="hi" type="number" min="0" max="100" value="${s.hi}" inputmode="numeric"></label>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p">Сохранить</button><button type="button" class="btn g" data-a="close">Отмена</button></div>
+ <p class="mut" style="margin:0">Изменение сразу попадёт в журнал действий.</p></form>`);}
+function payM(v){openM(`<h3 id="m-t">Оплата: ${esc(pat(v.pid).name)}</h3><p style="margin:0 0 12px">${esc(serv(v.sid)[1])} · ${esc(doc(v.did)[1])}<br><b style="font-size:22px">${fmt(v.sum)} ₸</b></p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${PAY.map(x=>`<button type="button" class="btn p" data-a="paid" data-id="${v.id}" data-m="${x[0]}">${x[1]}</button>`).join('')}<button type="button" class="btn g" data-a="close">Отмена</button></div>`);}
+
+/* ================= обработчики ================= */
+const sys=document.getElementById('sys');
+function draw(){sys.innerHTML=S.user?appView():loginView();}
+function go(page){S.page=page;save();draw();window.scrollTo(0,document.getElementById('sys').offsetTop-60>0?0:0);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='close')return closeM();
+ if(a==='pick'){pickU=id;return draw();}
+ if(a==='reset'){S=fresh();save();toast('Демо сброшено');return draw();}
+ if(a==='logout'){log('Выход из системы');S.user=null;S.page=null;save();closeM();return draw();}
+ if(a==='page'){closeM();return go(b.dataset.p);}
+ if(a==='day'){S.day=+b.dataset.t;save();return draw();}
+ if(a==='new'){if(!can('editSchedule'))return;return newApptM(b.dataset.d,+b.dataset.t);}
+ if(a==='appt'){return apptM(S.appts.find(x=>x.id===+id));}
+ if(a==='open'){const p=pat(id);closeM();if(!seePatient(p)){log('Попытка доступа без прав','Карта: '+p.name);save();return toast('Нет доступа');}
+  log('Открыл карточку пациента',p.name);S.pid=id;S.page='patient';save();draw();window.scrollTo(0,0);return;}
+ if(a==='came'||a==='noshow'){const x=S.appts.find(q=>q.id===+id);x.st=a==='came'?'came':'noshow';log(a==='came'?'Отметил: пациент пришёл':'Отметил неявку',pat(x.pid).name+', '+hm(x.t));save();closeM();toast(a==='came'?'Пациент на приёме. Врач видит кнопку «Закрыть приём».':'Неявка отмечена и попадёт в отчёт');return draw();}
+ if(a==='closev'){return closeVM(S.appts.find(x=>x.id===+id));}
+ if(a==='lf'){lf=b.dataset.s;return draw();}
+ if(a==='chat'){const l=S.leads.find(x=>x.id===id);log('Открыл переписку',l.name);save();return chatM(l);}
+ if(a==='lbook'){if(!can('editSchedule'))return;return lbookM(S.leads.find(x=>x.id===id));}
+ if(a==='md'){const l=S.leads.find(x=>x.id===id);l.md=true;log('Внёс запись в MacDent',l.name);save();toast('Отмечено: запись есть в MacDent');return draw();}
+ if(a==='llost'){const l=S.leads.find(x=>x.id===id);l.st='lost';log('Отметил отказ по заявке',l.name);save();toast('Заявка закрыта как отказ');return draw();}
+ if(a==='saled'){if(!can('salary'))return;return salM(id);}
+ if(a==='inv'){const p=pat(id);p.inv=Date.now();log('Отправил приглашение в WhatsApp',p.name);save();toast('Приглашение на осмотр отправлено в WhatsApp');return draw();}
+ if(a==='invall'){const L=oldPatients().filter(p=>!p.inv);L.forEach(p=>p.inv=Date.now());log('Отправил приглашения в WhatsApp',L.length+' пациентам');save();toast('Приглашения отправлены: '+L.length);return draw();}
+ if(a==='pay'){return payM(S.visits.find(v=>v.id===id));}
+ if(a==='paid'){const v=S.visits.find(q=>q.id===id);v.paid=b.dataset.m;log('Принял оплату',pat(v.pid).name+': '+fmt(v.sum)+' ₸, '+PAY.find(x=>x[0]===v.paid)[1]);save();closeM();toast('Оплата принята, главный врач видит её в отчёте');return draw();}
+ if(a==='perm'){const u=b.dataset.u,p=b.dataset.p;if(user(u).role==='chief')return;S.perms[u][p]=S.perms[u][p]?0:1;log(S.perms[u][p]?'Выдал доступ':'Забрал доступ',user(u).name+': '+PERMS.find(x=>x[0]===p)[1]);save();draw();const t=sys.querySelector(`[data-a=perm][data-u="${u}"][data-p="${p}"]`);t&&t.focus();return;}
+ if(a==='export'){log('Выгрузил отчёт','Отчёт по врачам за 30 дней');save();toast('В настоящей системе здесь скачивается файл Excel');return draw();}
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const k=n=>{const el=f.querySelector(`[data-k="${n}"]`);return el?el.value:'';};const t=f.dataset.f;
+ if(t==='login'){S.user=pickU;S.page=null;S.day=day0(Date.now());log('Вход в систему');save();window.scrollTo(0,0);return draw();}
+ if(t==='newappt'){const did=f.dataset.d,tm=+f.dataset.t;if(S.appts.some(x=>x.did===did&&x.t===tm))return toast('Это время уже занято');const x={id:S.next++,pid:k('pid'),did,t:tm,sid:k('sid'),st:'planned'};S.appts.push(x);log('Записал пациента',pat(x.pid).name+' → '+doc(did)[1]+', '+dt(tm));save();closeM();toast('Записано. Пациенту ушло подтверждение в WhatsApp');return draw();}
+ if(t==='move'){const x=S.appts.find(q=>q.id===+f.dataset.id),nt=+k('t'),old=x.t;x.t=nt;log('Перенёс запись',pat(x.pid).name+': '+hm(old)+' → '+hm(nt));save();closeM();toast('Запись перенесена, напоминания пересчитаны');return draw();}
+ if(t==='visit'){const ap=S.appts.find(x=>x.id===+f.dataset.id),sv=serv(k('sid')),p=pat(ap.pid);ap.st='done';S.visits.push({id:'v'+(S.next++),aid:ap.id,pid:p.id,did:ap.did,t:ap.t,sid:sv[0],sum:sv[2],note:k('note').trim(),paid:null});
+  log('Закрыл приём',p.name+': '+sv[1]+', '+fmt(sv[2])+' ₸');save();closeM();toast('Приём закрыт, сумма ушла администратору');return draw();}
+ if(t==='lbook'){const l=S.leads.find(x=>x.id===f.dataset.id),did=k('did'),tm=+k('t');if(!tm)return toast('У этого врача нет свободного времени');if(S.appts.some(x=>x.did===did&&x.t===tm))return toast('Это время уже занято');
+  let p=l.pid&&pat(l.pid);if(!p){p={id:'p'+(S.next++),name:l.name,phone:l.phone,year:null,doc:did,src:l.ch,last:null,inv:null};S.patients.push(p);l.pid=p.id;}
+  S.appts.push({id:S.next++,pid:p.id,did,t:tm,sid:l.sid,st:'planned'});l.st='booked';l.did=did;l.bt=tm;log('Записал по заявке',l.name+' → '+doc(did)[1]+', '+dt(tm));save();closeM();toast('Записано, пациенту ушло подтверждение в WhatsApp');return draw();}
+ if(t==='sal'){const did=f.dataset.id,s=S.sal[did],pc=Math.round(+k('pct')),hi=Math.round(+k('hi'));if(!(pc>=0&&pc<=100&&hi>=0&&hi<=100))return toast('Процент должен быть от 0 до 100');
+  log('Изменил схему зарплаты',doc(did)[1]+': '+s.pct+'/'+s.hi+'% → '+pc+'/'+hi+'%');s.pct=pc;s.hi=hi;save();closeM();toast('Схема сохранена');return draw();}
+});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.k==='q'){qv=el.value;const pl=document.getElementById('plist');if(pl)pl.innerHTML=plist(S.patients.filter(seePatient));}});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='lb-d'){const t=document.getElementById('lb-t');if(t)t.innerHTML=slotOpts(el.value);return;}if(el.dataset.k==='ju'){jf.u=el.value;draw();}if(el.dataset.k==='ja'){jf.a=el.value;draw();}});
+
+/* ================= прайс ================= */
+const SRV=['Сервер в Казахстане','Свой сервер: 2 ядра, 4 ГБ памяти, 100 ГБ',9600],BAK=['Резервные копии и мониторинг','Каждый день',3000],DOM=['Домен .kz и SSL','Адрес сайта',1000],WA=['Сообщения WhatsApp','Подтверждения, напоминания, отзывы, оплата Meta',14000],AI=['ИИ-администратор','Оплата за использование ИИ',10000];
+const PK={
+ site:{n:'Сайт + запись',t:'Новые пациенты из интернета',one:500000,mon:60000,f:['Сайт клиники: услуги, цены, врачи, отзывы','Онлайн-запись: заявка сразу у администратора','Подтверждение и напоминания в WhatsApp за 24 и 2 часа','Перенос и отмена записи кнопкой','Просьба об отзыве в 2ГИС после визита','Вечерняя сводка главному врачу в WhatsApp'],
+  m:[SRV,BAK,DOM,WA,['Поддержка и правки','Сайт, цены, услуги, обновления',32400]]},
+ ai:{n:'Сайт + ИИ',t:'Ответы пациентам 24/7',one:1000000,mon:100000,f:['Всё из «Сайт + запись»','ИИ-администратор в WhatsApp и на сайте 24/7','Отвечает на казахском, русском и английском','Называет цены и записывает в свободное время','Аналитика рекламы: стоимость пациента по каналу','Приоритетная поддержка'],
+  m:[SRV,BAK,DOM,WA,AI,['Поддержка и правки','Сайт, ИИ, ответы и цены, обновления',62400]]},
+ ctrl:{n:'Клиника под контролем',t:'Сайт, ИИ и кабинеты для всей команды',one:1090000,mon:115000,rec:true,f:['Всё из «Сайт + ИИ»','Кабинеты главного врача, врачей и администратора','Все заявки в одном месте, переписка ИИ с пациентом','Журнал действий без удаления','Расчёт зарплаты врачей по схеме клиники','Возврат пациентов, которые давно не были','Отчёты по врачам, услугам и источникам'],
+  m:[SRV,BAK,DOM,WA,AI,['Поддержка и правки','Больше всего работы: кабинеты, доступы, зарплата, отчёты',77400]]}};
+let mp='ctrl';
+function drawPricing(){document.getElementById('pkgs').innerHTML=Object.entries(PK).map(([k,p])=>`<div class="card pk ${p.rec?'rec':''}">${p.rec?'<span class="tag" style="background:var(--c);color:#fff;align-self:flex-start">Рекомендуем</span>':''}<h3 style="font-size:22px">${p.n}</h3><p class="mut" style="margin:0">${p.t}</p>
+ <div><div class="pr">${fmt(p.one)} ₸</div><div class="mut">один раз за запуск</div></div><div><div style="font-size:22px;font-weight:800;color:var(--c)">${fmt(p.mon)} ₸ / мес</div><div class="mut">${fmt(p.mon*12)} ₸ в год</div></div>
+ <ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="btn ${k===mp?'p':''}" data-pk="${k}" aria-pressed="${k===mp}" style="margin-top:auto">${k===mp?'Выбрано':'Посмотреть расходы'}</button></div>`).join('');
+ const p=PK[mp];document.getElementById('mon').innerHTML=`<p class="mut" style="margin:0 0 12px">Пакет «${p.n}»: ${fmt(p.mon)} ₸ в месяц.</p><div class="tw"><table><tbody>${p.m.map(r=>`<tr><td><b>${r[0]}</b><div class="mut">${r[1]}</div></td><td style="text-align:right;white-space:nowrap"><b>${fmt(r[2])} ₸</b></td></tr>`).join('')}<tr><td><b>Итого</b></td><td style="text-align:right"><b>${fmt(p.m.reduce((s,r)=>s+r[2],0))} ₸</b></td></tr></tbody></table></div>`;
+ calc();}
+function calc(){const n=Math.max(0,+document.getElementById('c-n').value||0),chk=Math.max(0,+document.getElementById('c-chk').value||0),k=document.getElementById('c-pkg').value,p=PK[k];
+ const extra=n*chk,net=extra-p.mon,need=chk?Math.ceil(p.mon/chk):0,mo=net>0?Math.ceil(p.one/net):0;
+ document.getElementById('c-out').innerHTML=`<div class="tw"><table><tbody>
+ <tr><td>Выручка от новых пациентов в месяц</td><td style="text-align:right;white-space:nowrap"><b>${fmt(extra)} ₸</b></td></tr>
+ <tr><td>Ежемесячная плата за пакет</td><td style="text-align:right;white-space:nowrap">−${fmt(p.mon)} ₸</td></tr>
+ <tr><td><b>Остаётся клинике в месяц</b></td><td style="text-align:right;white-space:nowrap;color:${net>=0?'#1B6440':'#8A2323'};font-weight:800">${net>=0?'':'−'}${fmt(Math.abs(net))} ₸</td></tr>
+ </tbody></table></div>
+ <p style="margin:12px 0 0;font-weight:700">${net>0?`Запуск за ${fmt(p.one)} ₸ окупится примерно за ${mo} мес.`:'При этих цифрах пакет не окупается: нужно больше новых пациентов или выше средний чек.'}</p>
+ <p class="mut" style="margin:6px 0 0">Чтобы покрыть ежемесячную плату, достаточно ${need} новых пациентов в месяц. Это оценка, а не обещание: число пациентов зависит от рекламы, отзывов и цен. Плата за MacDent остаётся как сейчас.</p>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;mp=b.dataset.pk;document.getElementById('c-pkg').value=mp;drawPricing();});
+['c-n','c-chk'].forEach(i=>document.getElementById(i).addEventListener('input',calc));
+document.getElementById('c-pkg').addEventListener('change',e=>{mp=e.target.value;drawPricing();});
+
+/* ================= разделы ================= */
+const VIEWS=['system','features','together','pricing'];
+function show(id){if(id==='compare')id='together';if(!VIEWS.includes(id))id='system';document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.view===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+ VIEWS.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v===id));if(id==='system')draw();if(id==='pricing')drawPricing();}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(!b)return;if(location.hash!=='#'+b.dataset.view)history.pushState(null,'','#'+b.dataset.view);show(b.dataset.view);window.scrollTo(0,0);});
+window.addEventListener('hashchange',()=>{show(location.hash.slice(1));window.scrollTo(0,0);});
+window.addEventListener('popstate',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
